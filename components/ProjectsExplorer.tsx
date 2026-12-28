@@ -1,22 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { PROJECTS, Project } from "@/data/projects";
 import ProjectDetail from "./ProjectDetail";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderGit2, ExternalLink, Code, Activity } from "lucide-react";
 import GithubIcon from "./GithubIcon";
+import SpotlightCard from "./SpotlightCard";
 
 export default function ProjectsExplorer() {
   const [filter, setFilter] = useState<"ALL" | "WEB3" | "LIVE_PRODUCTS" | "FRONTEND">("ALL");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [scanStatus, setScanStatus] = useState("Scanning repositories...");
+  const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setScanStatus(`Repository catalog synchronized (${PROJECTS.length} verified builds)`);
     }, 600);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const checkTheme = () => setIsLight(document.documentElement.classList.contains("light"));
+    checkTheme();
+    const observer = new MutationObserver(checkTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const filteredProjects = PROJECTS.filter((p) => {
@@ -97,88 +107,105 @@ export default function ProjectsExplorer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3, delay: idx * 0.05 }}
-              className="group relative flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-md transition-all duration-300 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:-translate-y-1 overflow-hidden"
+              className="h-full"
             >
-              {/* Border Scan Sweep Line */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              <div>
-                {/* Card Header */}
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Code size={16} className="text-[var(--accent)] group-hover:scale-110 transition-transform" />
-                    <span className="font-bold text-[var(--fg)] text-base group-hover:text-[var(--accent)] transition-colors">
-                      {proj.name}
+              <SpotlightCard
+                spotlightColor="var(--accent)"
+                intensity={0.18}
+                spotlightSize={260}
+                proximity={90}
+                borderGlow={0.7}
+                softness={0.65}
+                theme={isLight ? "light" : "dark"}
+                className="group relative flex h-full flex-col justify-between shadow-md transition-transform duration-300 hover:-translate-y-1"
+                style={
+                  {
+                    "--spotlight-card-surface": "var(--surface)",
+                    "--spotlight-card-border": "var(--border)",
+                    "--spotlight-card-shadow": "0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06)",
+                    borderRadius: "0.75rem",
+                    padding: "1.25rem",
+                  } as CSSProperties
+                }
+              >
+                <div>
+                  {/* Card Header */}
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Code size={16} className="text-[var(--accent)] group-hover:scale-110 transition-transform" />
+                      <span className="font-bold text-[var(--fg)] text-base group-hover:text-[var(--accent)] transition-colors">
+                        {proj.name}
+                      </span>
+                    </div>
+                    <span
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded border ${
+                        proj.isLiveProduct
+                          ? "text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/30"
+                          : "text-purple-600 dark:text-purple-300 bg-purple-500/10 border-purple-500/30"
+                      }`}
+                    >
+                      {proj.isLiveProduct ? "LIVE PRODUCT" : "WEB3 / ON-CHAIN"}
                     </span>
                   </div>
-                  <span
-                    className={`text-[9px] font-bold px-2 py-0.5 rounded border ${
-                      proj.isLiveProduct
-                        ? "text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/30"
-                        : "text-purple-600 dark:text-purple-300 bg-purple-500/10 border-purple-500/30"
-                    }`}
+
+                  <p className="text-xs text-[var(--fg-muted)] font-sans leading-relaxed mb-4">
+                    {proj.shortDescription}
+                  </p>
+
+                  {/* Tech Badges */}
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {proj.techStack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-[10px] font-mono text-[var(--fg)] bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-[var(--border)] font-semibold"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {proj.techStack.length > 4 && (
+                      <span className="text-[10px] font-mono text-[var(--fg-subtle)] bg-[var(--surface-elevated)] px-1.5 py-0.5 rounded border border-[var(--border)]">
+                        +{proj.techStack.length - 4}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border)] text-xs">
+                  <button
+                    onClick={() => setActiveProject(proj)}
+                    className="font-bold text-[var(--accent)] hover:opacity-80 transition-colors flex items-center gap-1 group/btn"
                   >
-                    {proj.isLiveProduct ? "LIVE PRODUCT" : "WEB3 / ON-CHAIN"}
-                  </span>
+                    <span>Inspect Repo</span>
+                    <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    {proj.githubUrl && (
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1 text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+                        aria-label={`${proj.name} GitHub Repository`}
+                      >
+                        <GithubIcon size={15} />
+                      </a>
+                    )}
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1 text-[var(--accent)] hover:opacity-80 transition-colors"
+                        aria-label={`${proj.name} Live Demo`}
+                      >
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-
-                <p className="text-xs text-[var(--fg-muted)] font-sans leading-relaxed mb-4">
-                  {proj.shortDescription}
-                </p>
-
-                {/* Tech Badges */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {proj.techStack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[10px] font-mono text-[var(--fg)] bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-[var(--border)] font-semibold"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {proj.techStack.length > 4 && (
-                    <span className="text-[10px] font-mono text-[var(--fg-subtle)] bg-[var(--surface-elevated)] px-1.5 py-0.5 rounded border border-[var(--border)]">
-                      +{proj.techStack.length - 4}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-[var(--border)] text-xs">
-                <button
-                  onClick={() => setActiveProject(proj)}
-                  className="font-bold text-[var(--accent)] hover:opacity-80 transition-colors flex items-center gap-1 group/btn"
-                >
-                  <span>Inspect Repo</span>
-                  <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
-                </button>
-
-                <div className="flex items-center gap-2">
-                  {proj.githubUrl && (
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1 text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
-                      aria-label={`${proj.name} GitHub Repository`}
-                    >
-                      <GithubIcon size={15} />
-                    </a>
-                  )}
-                  {proj.liveUrl && (
-                    <a
-                      href={proj.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1 text-[var(--accent)] hover:opacity-80 transition-colors"
-                      aria-label={`${proj.name} Live Demo`}
-                    >
-                      <ExternalLink size={15} />
-                    </a>
-                  )}
-                </div>
-              </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </AnimatePresence>

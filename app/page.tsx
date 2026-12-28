@@ -49,9 +49,9 @@ export default function Home() {
       />
 
       <main className="flex-1">
-        <Hero onOpenOS={() => setIsOSOpen(true)} />
+        <Hero onOpenOS={() => setIsOSOpen(true)} animationsPaused={booting} />
         <About />
-        <TechStack />
+        <TechStack paused={booting} />
         <Experience />
         <Projects />
         <LiveProducts />
