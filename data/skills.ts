@@ -1,5 +1,7 @@
 export interface Skill {
   name: string;
+  /** Short, unambiguous label for the orbital skills graph node (keep to ~8 chars). */
+  shortLabel: string;
   category: "FRONTEND" | "BACKEND" | "BLOCKCHAIN" | "TOOLS";
   level: "Advanced" | "Intermediate" | "Working Knowledge";
   description: string;
@@ -11,6 +13,7 @@ export const SKILLS: Skill[] = [
   // FRONTEND
   {
     name: "React",
+    shortLabel: "React",
     category: "FRONTEND",
     level: "Advanced",
     description: "Declarative UI component architecture, custom hooks, state management, and performance optimization.",
@@ -19,6 +22,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Next.js",
+    shortLabel: "Next.js",
     category: "FRONTEND",
     level: "Advanced",
     description: "App Router, Server Components, SSR/SSG rendering strategies, API routes, and build optimization.",
@@ -27,6 +31,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "TypeScript",
+    shortLabel: "TS",
     category: "FRONTEND",
     level: "Advanced",
     description: "Strict static typing, complex generics, type-safe API schemas, and robust developer tooling.",
@@ -35,6 +40,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "JavaScript",
+    shortLabel: "JS",
     category: "FRONTEND",
     level: "Advanced",
     description: "ES6+ syntax, asynchronous event-loop patterns, DOM manipulation, and promises.",
@@ -43,6 +49,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Tailwind CSS",
+    shortLabel: "Tailwind",
     category: "FRONTEND",
     level: "Advanced",
     description: "Utility-first CSS framework, responsive design tokens, dark mode variables, and micro-animations.",
@@ -51,6 +58,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "shadcn/ui",
+    shortLabel: "shadcn",
     category: "FRONTEND",
     level: "Intermediate",
     description: "Accessible Radix UI primitives with customizable Tailwind CSS styling.",
@@ -61,6 +69,7 @@ export const SKILLS: Skill[] = [
   // BACKEND
   {
     name: "Node.js",
+    shortLabel: "Node.js",
     category: "BACKEND",
     level: "Intermediate",
     description: "Event-driven JavaScript runtime environment for backend APIs and serverless handlers.",
@@ -69,6 +78,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Express.js",
+    shortLabel: "Express",
     category: "BACKEND",
     level: "Intermediate",
     description: "Minimalist web framework for Node.js routing and middleware implementation.",
@@ -77,6 +87,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "PostgreSQL",
+    shortLabel: "Postgres",
     category: "BACKEND",
     level: "Working Knowledge",
     description: "Relational database management system with ACID compliance and SQL querying.",
@@ -85,6 +96,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "REST APIs",
+    shortLabel: "REST API",
     category: "BACKEND",
     level: "Advanced",
     description: "Designing, consuming, and documenting HTTP RESTful endpoints and JSON payloads.",
@@ -95,6 +107,7 @@ export const SKILLS: Skill[] = [
   // BLOCKCHAIN
   {
     name: "Solidity",
+    shortLabel: "Solidity",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Smart contract development for EVM blockchains, ERC standards, security patterns, and gas tuning.",
@@ -103,6 +116,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Foundry",
+    shortLabel: "Foundry",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Fast Ethereum development framework written in Rust. Forge unit testing, Anvil, and Cast.",
@@ -111,6 +125,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Rust",
+    shortLabel: "Rust",
     category: "BLOCKCHAIN",
     level: "Working Knowledge",
     description: "Systems programming language focused on safety, speed, and memory concurrency.",
@@ -119,6 +134,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Stellar & Soroban",
+    shortLabel: "Soroban",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Soroban Rust smart contract environment and Stellar cross-border settlement rails.",
@@ -127,6 +143,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Stellar SDK",
+    shortLabel: "Horizon",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "JavaScript/TypeScript SDK for querying Horizon servers, signing transactions, and managing trustlines.",
@@ -135,6 +152,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Base",
+    shortLabel: "Base",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Ethereum Layer 2 network providing scalable, low-cost smart contract execution.",
@@ -143,6 +161,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Ethereum",
+    shortLabel: "Ethereum",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Decentralized EVM smart contract network and Web3 ecosystem primitives.",
@@ -151,6 +170,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "wagmi & viem",
+    shortLabel: "wagmi",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "React Hooks for Ethereum and lightweight, modular TypeScript interface for EVM interactions.",
@@ -159,6 +179,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "RainbowKit",
+    shortLabel: "Rainbow",
     category: "BLOCKCHAIN",
     level: "Intermediate",
     description: "Polished Web3 wallet connection library supporting MetaMask, WalletConnect, and Coinbase Wallet.",
@@ -169,6 +190,7 @@ export const SKILLS: Skill[] = [
   // TOOLS
   {
     name: "Git & GitHub",
+    shortLabel: "Git",
     category: "TOOLS",
     level: "Advanced",
     description: "Distributed version control system, branching strategies, PR reviews, and CI/CD pipelines.",
@@ -177,6 +199,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Docker",
+    shortLabel: "Docker",
     category: "TOOLS",
     level: "Working Knowledge",
     description: "Containerization platform for packaging applications and runtime environments.",
@@ -185,6 +208,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Linux",
+    shortLabel: "Linux",
     category: "TOOLS",
     level: "Intermediate",
     description: "Unix shell navigation, bash scripting, file permissions, and environment management.",
@@ -193,6 +217,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Vercel",
+    shortLabel: "Vercel",
     category: "TOOLS",
     level: "Advanced",
     description: "Cloud platform for static and serverless web deployment with automated preview builds.",

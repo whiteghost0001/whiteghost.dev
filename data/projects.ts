@@ -70,7 +70,6 @@ export const PROJECTS: Project[] = [
       "Lightweight client-side verification engine with zero node dependency",
     ],
     githubUrl: "https://github.com/whiteghost0001/payproof",
-    liveUrl: "https://luminarail.vercel.app/",
     status: "Deployed / Public",
     isPinned: true,
     isLiveProduct: false,

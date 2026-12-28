@@ -6,6 +6,9 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, Download, MapPin, Monitor, Cpu, ShieldCheck, CheckCircle2, Activity } from "lucide-react";
 import CodeEditor from "./CodeEditor";
 import DeveloperNetworkBackground from "./DeveloperNetworkBackground";
+import Hero3DScene from "./Hero3DScene";
+import DecryptedText from "./DecryptedText";
+import TextType from "./TextType";
 import { PROFILE } from "@/data/profile";
 
 const fade = (delay: number) => ({
@@ -16,9 +19,11 @@ const fade = (delay: number) => ({
 
 interface HeroProps {
   onOpenOS?: () => void;
+  /** Skip the canvas/WebGL animation work while a full-screen overlay (e.g. the boot screen) hides this section. */
+  animationsPaused?: boolean;
 }
 
-export default function Hero({ onOpenOS }: HeroProps) {
+export default function Hero({ onOpenOS, animationsPaused = false }: HeroProps) {
   // 1. Mouse Position for 3D Tilt Parallax
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -62,7 +67,7 @@ export default function Hero({ onOpenOS }: HeroProps) {
       className="relative flex min-h-[94vh] flex-col justify-center px-6 overflow-hidden pt-28 pb-16 font-mono"
     >
       {/* Interactive Developer Network Canvas Background */}
-      <DeveloperNetworkBackground />
+      <DeveloperNetworkBackground paused={animationsPaused} />
 
       {/* Hero Ambient Overlay */}
       <div
@@ -100,17 +105,34 @@ export default function Hero({ onOpenOS }: HeroProps) {
         {/* Main Hero Grid Layout */}
         <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.1fr_360px] lg:items-start">
           {/* Left Column: Headlines, Bio, Module Booting & CTAs */}
-          <div>
+          <div className="min-w-0">
             <motion.h1
               {...fade(0.15)}
               className="text-3xl font-bold tracking-tight xs:text-4xl sm:text-5xl md:text-6xl font-sans leading-[1.08] mb-3 text-[var(--fg)]"
             >
-              KHALID NASIRU<span style={{ color: "var(--accent)" }}>.</span>
+              <DecryptedText
+                text="KHALID NASIRU"
+                animateOn="view"
+                sequential
+                revealDirection="start"
+                speed={35}
+                maxIterations={14}
+                encryptedClassName="text-[var(--accent)]"
+              />
+              <span style={{ color: "var(--accent)" }}>.</span>
             </motion.h1>
 
             <motion.div {...fade(0.2)} className="text-[var(--accent)] font-bold text-sm sm:text-lg mb-5 flex items-center gap-2">
               <Cpu size={18} className="text-[var(--accent)] animate-pulse shrink-0" />
-              <span>Full-Stack Developer &amp; Blockchain Engineer</span>
+              <TextType
+                as="span"
+                text="Full-Stack Developer & Blockchain Engineer"
+                typingSpeed={35}
+                initialDelay={600}
+                loop={false}
+                cursorStyle="bar"
+                showCursor
+              />
             </motion.div>
 
             {/* Mobile-Only Photo Card */}
@@ -153,12 +175,12 @@ export default function Hero({ onOpenOS }: HeroProps) {
 
             {/* Loaded Technology Modules Sequential Reveal */}
             <motion.div {...fade(0.3)} className="mb-6 sm:mb-8 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <span className="text-[11px] font-mono text-[var(--fg-subtle)] uppercase tracking-widest block font-bold">
                   {isSystemReady ? "LOADED_MODULES :: SYSTEM READY" : "LOADING_MODULES..."}
                 </span>
                 {isSystemReady && (
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
                     <CheckCircle2 size={12} /> ALL MODULES OK
                   </span>
                 )}
@@ -238,7 +260,7 @@ export default function Hero({ onOpenOS }: HeroProps) {
           </div>
 
           {/* Right Column: 3D Interactive Mouse Tilt Photo Card & Code Editor */}
-          <div className="space-y-6">
+          <div className="space-y-6 min-w-0">
             {/* Desktop Photo Card with Interactive 3D Parallax Tilt */}
             <motion.div
               ref={cardRef}
@@ -290,6 +312,30 @@ export default function Hero({ onOpenOS }: HeroProps) {
                     </div>
                   </div>
                 </div>
+              </div>
+            </motion.div>
+
+            {/* Interactive 3D Tech Stack Orbit */}
+            <motion.div {...fade(0.32)} className="w-full">
+              <div className="w-full overflow-hidden rounded-xl border border-[var(--terminal-border)] bg-[var(--terminal-bg)] shadow-xl font-mono text-xs text-[var(--terminal-fg)] transition-colors duration-200">
+                <div className="flex items-center justify-between border-b border-[var(--terminal-border)] bg-[#e2e8f0] dark:bg-[#0f1422] px-3 sm:px-4 py-2 sm:py-2.5">
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-rose-500/80" />
+                      <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-500/80" />
+                      <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500/80" />
+                    </div>
+                    <div className="ml-2 sm:ml-3 flex items-center gap-1.5 rounded-md bg-[#cbd5e1] dark:bg-[#161c2e] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] text-cyan-700 dark:text-cyan-300 font-bold">
+                      <Cpu size={12} className="text-cyan-600 dark:text-cyan-400 shrink-0" />
+                      <span>stack.render3d</span>
+                    </div>
+                  </div>
+                  <span className="hidden sm:flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    WEBGL :: ACTIVE
+                  </span>
+                </div>
+                <Hero3DScene paused={animationsPaused} />
               </div>
             </motion.div>
 

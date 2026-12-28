@@ -4,7 +4,11 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import SkillsUniverse from "./SkillsUniverse";
 
-export default function TechStack() {
+interface TechStackProps {
+  paused?: boolean;
+}
+
+export default function TechStack({ paused = false }: TechStackProps) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -26,7 +30,7 @@ export default function TechStack() {
             </h2>
           </div>
 
-          <SkillsUniverse />
+          <SkillsUniverse paused={paused} />
         </motion.div>
       </div>
     </section>

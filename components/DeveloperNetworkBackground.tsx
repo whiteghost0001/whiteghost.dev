@@ -22,9 +22,18 @@ interface DataStream {
 
 const DATA_TOKENS = ["0x1A", "NODE", "BLOCK", "TX", "RPC", "01001001", "DEPLOY", "SYNC", "WAGMI", "USDC", "SOL", "RUST"];
 
-export default function DeveloperNetworkBackground() {
+interface DeveloperNetworkBackgroundProps {
+  /** Skip per-frame updates while this canvas is hidden behind another full-screen layer. */
+  paused?: boolean;
+}
+
+export default function DeveloperNetworkBackground({ paused = false }: DeveloperNetworkBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isLight, setIsLight] = useState(false);
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     // Detect theme class on html element
@@ -119,6 +128,11 @@ export default function DeveloperNetworkBackground() {
     let pulseTime = 0;
 
     const render = () => {
+      if (pausedRef.current) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
       pulseTime += 0.015;
       // Smooth mouse lerp
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
